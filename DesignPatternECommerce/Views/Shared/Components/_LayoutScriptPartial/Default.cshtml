@@ -1,0 +1,33 @@
+﻿<script src="~/Organic/organic-html/assets/js/jquery.min.js"></script>
+<script src="~/Organic/organic-html/assets/js/bootstrap.bundle.min.js"></script>
+<script src="~/Organic/organic-html/assets/js/aos.js"></script>
+<script src="~/Organic/organic-html/assets/js/magnific-popup.min.js"></script>
+<script src="~/Organic/organic-html/assets/js/nice-select.min.js"></script>
+<script src="~/Organic/organic-html/assets/js/countdown.min.js"></script>
+<script src="~/Organic/organic-html/assets/js/slick.min.js"></script>
+<script src="~/Organic/organic-html/assets/js/custom.js"></script>
+
+<script>
+    function openAboutModal(e) {
+        if (e) e.preventDefault();
+        document.getElementById('organiAboutModal').classList.add('show');
+    }
+
+    function closeAboutModal() {
+        document.getElementById('organiAboutModal').classList.remove('show');
+    }
+
+    function closeAboutModalOutside(e) {
+        if (e.target.id === 'organiAboutModal') {
+            closeAboutModal();
+        }
+    }
+
+    // ESC tuşu ile kapatma desteği
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            closeAboutModal();
+        }
+    });
+</script>
+

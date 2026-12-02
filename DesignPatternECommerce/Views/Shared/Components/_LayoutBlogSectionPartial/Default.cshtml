@@ -1,0 +1,106 @@
+﻿@using DesignPatternECommerce.Dtos.BlogSectionDto
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model List<ResultBlogSectionDto>
+
+<section class="blog_section sec_space_xlarge position-relative" data-aos="fade-up" data-aos-duration="2000">
+    <div class="blog_section_wrap">
+        <div class="container-fluid-full">
+            <div class="quality_top_content text-center">
+                <div class="quality_sub_title d-flex justify-content-center align-items-center pb-2">
+                    <i class="far fa-circle"></i>
+                    <i class="far fa-circle"></i>
+                    <i class="far fa-circle"></i>
+                    <span class="px-2">ÇİFTLİĞİMİZDEN BİLGİLER</span>
+                    <i class="far fa-circle"></i>
+                    <i class="far fa-circle"></i>
+                    <i class="far fa-circle"></i>
+                </div>
+                <div class="blog_top_title pb-5">
+                    <h2>Son Blog Yazıları</h2>
+                </div>
+            </div>
+
+            <div class="row p-0">
+                @for (int i = 0; i < Model.Count; i++)
+                {
+                    var blog = Model[i];
+
+                    bool isImageFirst = (i / 2) % 2 == 0;
+
+                    if (isImageFirst)
+                    {
+                        <div class="col-md-6 col-xl-3 p-0">
+                            <a class="d-block" href="/Blog/BlogDetail/@blog.BlogSectionId">
+                                <div class="blog_content_thumb"
+                                     style="background-image: url('@Url.Content(blog.ImageUrl)');"
+                                     data-aos="fade-right" data-aos-duration="1000">
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="col-md-6 col-xl-3 p-0">
+                            <div class="blog_content_text d-flex flex-column justify-content-center align-items-center text-center"
+                                 data-aos="fade-right" data-aos-duration="1500">
+                                <div class="blog_subtitle text-uppercase d-inline-block">
+                                    <h6 class="text-white">@blog.SubTitle</h6>
+                                </div>
+                                <div class="blog_title pt-3">
+                                    <a href="/Blog/BlogDetail/@blog.BlogSectionId">
+                                        <h2>@blog.Title</h2>
+                                    </a>
+                                </div>
+                                <div class="blog_icon">
+                                    <img src="~/Organic/organic-html/assets/images/shapes/shape20.png" alt="shape">
+                                </div>
+                                <div class="blog_author_cnt d-flex justify-content-center align-items-center">
+                                    <span><i class="far fa-calendar-alt"></i> @blog.Author </span>
+                                    <font class="px-3">-</font>
+                                    <span><i class="fas fa-comment"></i> @blog.CommentCount Yorum</span>
+                                </div>
+                                <div class="blog_desc py-3">
+                                    <p>@blog.Description</p>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="col-md-6 col-xl-3 p-0">
+                            <div class="blog_content_text d-flex flex-column justify-content-center align-items-center text-center"
+                                 data-aos="fade-left" data-aos-duration="1000">
+                                <div class="blog_subtitle text-uppercase d-inline-block">
+                                    <h6 class="text-white">@blog.SubTitle</h6>
+                                </div>
+                                <div class="blog_title pt-3">
+                                    <a href="/Blog/BlogDetail/@blog.BlogSectionId">
+                                        <h2>@blog.Title</h2>
+                                    </a>
+                                </div>
+                                <div class="blog_icon">
+                                    <img src="~/Organic/organic-html/assets/images/shapes/shape20.png" alt="shape">
+                                </div>
+                                <div class="blog_author_cnt d-flex justify-content-center align-items-center">
+                                    <span><i class="far fa-calendar-alt"></i> @blog.Author </span>
+                                    <font class="px-3">-</font>
+                                    <span><i class="fas fa-comment"></i> @blog.CommentCount Yorum</span>
+                                </div>
+                                <div class="blog_desc py-3">
+                                    <p>@blog.Description</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 col-xl-3 p-0">
+                            <a class="d-block" href="/Blog/BlogDetail/@blog.BlogSectionId">
+                                <div class="blog_content_thumb"
+                                     style="background-image: url('@Url.Content(blog.ImageUrl)');"
+                                     data-aos="fade-left" data-aos-duration="1500">
+                                </div>
+                            </a>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</section>

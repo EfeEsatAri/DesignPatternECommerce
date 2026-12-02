@@ -1,0 +1,79 @@
+﻿@model DesignPatternECommerce.Entities.Product
+@{
+    ViewData["Title"] = "Ürün Güncelle";
+    Layout = "~/Views/Admin/AdminLayout.cshtml";
+}
+
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h4 class="fw-bold mb-1" style="color: #143625;">
+            <i class="bi bi-pencil-square text-success me-2"></i>Organik Ürün Güncelle
+        </h4>
+        <small class="text-muted">Ürün #@Model.ProductId bilgilerini düzenleyin</small>
+    </div>
+    <a asp-controller="AdminProduct" asp-action="Index" class="btn btn-outline-secondary rounded-pill px-3">
+        <i class="bi bi-arrow-left me-1"></i> Listeye Dön
+    </a>
+</div>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger" asp-validation-summary="All"></div>
+}
+
+<form asp-controller="AdminProduct" asp-action="Update" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="ProductId" />
+
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label asp-for="ProductName" class="form-label fw-semibold">Ürün Adı</label>
+            <input asp-for="ProductName" class="form-control" required />
+        </div>
+
+        <div class="col-md-3">
+            <label asp-for="Price" class="form-label fw-semibold">Birim Fiyat (₺)</label>
+            <input asp-for="Price" type="number" step="0.01" class="form-control" required />
+        </div>
+
+        <div class="col-md-3">
+            <label asp-for="CategoryId" class="form-label fw-semibold">Kategori</label>
+            <select asp-for="CategoryId" class="form-select"
+                    asp-items="@(new SelectList(ViewBag.Categories, "CategoryId", "CategoryName"))">
+            </select>
+        </div>
+
+        <div class="col-md-4">
+            <label asp-for="Stock" class="form-label fw-semibold">Stok Miktarı</label>
+            <input asp-for="Stock" type="number" class="form-control" required />
+        </div>
+
+        <div class="col-md-4">
+            <label asp-for="Unit" class="form-label fw-semibold">Birim</label>
+            <input asp-for="Unit" class="form-control" required />
+        </div>
+
+        <div class="col-md-4 d-flex align-items-end">
+            <div class="form-check form-switch mb-2">
+                <input asp-for="IsOrganic" class="form-check-input" type="checkbox" role="switch" />
+                <label asp-for="IsOrganic" class="form-check-label fw-semibold">Organik Sertifikalı</label>
+            </div>
+        </div>
+
+        <div class="col-12">
+            <label asp-for="ImageUrl" class="form-label fw-semibold">Görsel URL</label>
+            <input asp-for="ImageUrl" class="form-control" />
+        </div>
+    </div>
+
+    <div class="mt-4 d-flex gap-2">
+        <button type="submit" class="btn btn-success px-4 rounded-pill">
+            <i class="bi bi-check-lg me-1"></i> Güncelle
+        </button>
+        <a asp-controller="AdminProduct" asp-action="Index" class="btn btn-light border px-4 rounded-pill">
+            İptal
+        </a>
+    </div>
+</form>
+

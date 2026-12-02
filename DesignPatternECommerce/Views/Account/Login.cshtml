@@ -1,0 +1,58 @@
+﻿
+@{
+    ViewData["Title"] = "Giriş Yap";
+    Layout = "~/Views/Shared/_UILayout.cshtml";
+}
+<section class="py-5" style="background-color: #f8fbf7; min-height: 60vh;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+                <div class="card border-0 shadow-sm rounded-4 p-4">
+                    <div class="text-center mb-4">
+                        <h3 class="fw-bold mb-1" style="color: #1b2e23;">Giriş Yap</h3>
+                        <p class="text-muted small mb-0">Sepet işlemlerini kullanmak için hesabınıza giriş yapın.</p>
+                    </div>
+
+                    @if (TempData["LoginRequired"] != null)
+                    {
+                        <div class="alert alert-warning rounded-3 small">
+                            @TempData["LoginRequired"]
+                        </div>
+                    }
+
+                    @if (ViewBag.ErrorMessage != null)
+                    {
+                        <div class="alert alert-danger rounded-3 small">
+                            @ViewBag.ErrorMessage
+                        </div>
+                    }
+
+                    <form asp-controller="Account" asp-action="Login" method="post">
+                        <div class="mb-3">
+                            <label for="email" class="form-label fw-semibold small">E-posta Adresi</label>
+                            <input type="email" id="email" name="email" class="form-control rounded-3" required />
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="password" class="form-label fw-semibold small">Şifre</label>
+                            <input type="password" id="password" name="password" class="form-control rounded-3" required />
+                        </div>
+
+                        <button type="submit" class="btn w-100 rounded-pill py-2 fw-bold text-white"
+                                style="background-color: #7fad39;">
+                            Giriş Yap
+                        </button>
+                    </form>
+
+                    <div class="text-center mt-3">
+                        <span class="text-muted small">Hesabınız yok mu?</span>
+                        <a asp-controller="Account" asp-action="Register" class="small fw-semibold text-decoration-none" style="color: #2b5e2e;">
+                            Kayıt Ol
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

@@ -1,0 +1,133 @@
+﻿@model IEnumerable<DesignPatternECommerce.Entities.Testimonial>
+@{
+    ViewData["Title"] = "Müşteri Yorumları (Testimonial)";
+    Layout = "~/Views/Admin/AdminLayout.cshtml";
+    string fallbackAvatar = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop";
+    int count = 0;
+}
+
+<div class="container-fluid py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+        <div>
+            <h3 class="fw-bold mb-1" style="color: #1b2e23;">💬 Müşteri Yorumları</h3>
+            <p class="text-muted small mb-0">Yorumları listeleyebilir, ekleyebilir, güncelleyebilir veya pasif hale getirebilirsiniz.</p>
+        </div>
+        <a asp-controller="AdminTestimonial" asp-action="Create"
+           class="btn rounded-pill px-4 text-white fw-semibold"
+           style="background-color: #2b5e2e;">
+            + Yeni Yorum Ekle
+        </a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show rounded-3 shadow-sm" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show rounded-3 shadow-sm" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+        </div>
+    }
+
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-4" style="width: 65px;">#</th>
+                            <th style="width: 75px;">Görsel</th>
+                            <th>Ad Soyad & Ünvan</th>
+                            <th>Yorum</th>
+                            <th class="text-center">Durum</th>
+                            <th class="text-end pe-4" style="width: 220px;">İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var item in Model)
+                            {
+                                count++;
+                                var imgSrc = string.IsNullOrWhiteSpace(item.ImageUrl) ? fallbackAvatar : item.ImageUrl;
+
+                                <tr>
+                                    <td class="ps-4 fw-bold text-muted">@count</td>
+                                    <td>
+                                        <img src="@imgSrc" alt="@item.NameSurname"
+                                             class="rounded-circle border"
+                                             style="width: 44px; height: 44px; object-fit: cover;" />
+                                    </td>
+                                    <td>
+                                        <div class="fw-bold" style="color: #1b2e23;">@item.NameSurname</div>
+                                        @if (!string.IsNullOrWhiteSpace(item.Title))
+                                        {
+                                            <small class="text-muted">@item.Title</small>
+                                        }
+                                    </td>
+                                    <td style="max-width: 420px;">
+                                        <span class="text-body-secondary">@item.Comment</span>
+                                    </td>
+                                    <td class="text-center">
+                                        @if (item.IsActive)
+                                        {
+                                            <span class="badge rounded-pill px-3 py-1" style="background-color: #e8f5e9; color: #2b5e2e;">
+                                                Aktif
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary rounded-pill px-3 py-1">
+                                                Pasif
+                                            </span>
+                                        }
+                                    </td>
+                                    <td class="text-end pe-4">
+                                        <a asp-controller="AdminTestimonial" asp-action="Edit" asp-route-id="@item.TestimonialId"
+                                           class="btn btn-sm btn-outline-success rounded-pill px-3 me-1">
+                                            Güncelle
+                                        </a>
+
+                                        @if (item.IsActive)
+                                        {
+                                            <form asp-controller="AdminTestimonial" asp-action="MakePassive" asp-route-id="@item.TestimonialId"
+                                                  method="post" class="d-inline">
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit"
+                                                        class="btn btn-sm btn-outline-warning rounded-pill px-3 text-dark"
+                                                        onclick="return confirm('&quot;@item.NameSurname&quot; yorumu pasif hale getirilsin mi?');">
+                                                    Pasif Yap
+                                                </button>
+                                            </form>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-light text-muted border rounded-pill px-3 py-2">
+                                                Pasif
+                                            </span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center text-muted py-5">
+                                    Henüz yorum kaydı bulunmuyor. <strong>Yeni Yorum Ekle</strong> butonuyla ekleyebilirsiniz.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+

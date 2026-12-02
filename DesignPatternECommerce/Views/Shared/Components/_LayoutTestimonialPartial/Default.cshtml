@@ -1,0 +1,78 @@
+﻿@using DesignPatternECommerce.Dtos.TestimonialDto
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model List<ResultTestimonialDto>
+
+<section class="testimonial3_sec sec_space_large sec_top_100" data-aos="fade-up" data-aos-duration="2000">
+    <div class="testimonial3_sec_wrap">
+        <div class="container-sm">
+            <div class="testimonial3_content position-relative">
+                <div class="row">
+                    <div class="col-xs-12">
+
+                        <div class="testimonial3_slider_thmb d-flex justify-content-center align-items-center">
+                            @foreach (var item in Model)
+                            {
+                                <div class="slide_item">
+                                    <img src="@Url.Content(item.ImageUrl)" alt="@item.NameSurname">
+                                </div>
+                            }
+                        </div>
+
+                        <div class="testimonial3_slider_items col-lg-8 m-auto">
+                            @foreach (var item in Model)
+                            {
+                                <div class="testimonial3_text">
+                                    <p class="testimonial_desc text-center">
+                                        @item.Comment
+                                    </p>
+                                    <div class="testimonial_author text-center">
+                                        @item.NameSurname <font>- @item.Title</font>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slider JS Tetikleyici -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        if (typeof $ !== "undefined" && $.fn.slick) {
+
+            // Eğer daha önceden başlatılmışsa sıfırla
+            if ($('.testimonial3_slider_thmb').hasClass('slick-initialized')) {
+                $('.testimonial3_slider_thmb').slick('unslick');
+            }
+            if ($('.testimonial3_slider_items').hasClass('slick-initialized')) {
+                $('.testimonial3_slider_items').slick('unslick');
+            }
+
+            // Metin Slider'ı
+            $('.testimonial3_slider_items').slick({
+                slidesToShow: 1,
+                slidesToScroll: 1,
+                arrows: false,
+                fade: true,
+                asNavFor: '.testimonial3_slider_thmb',
+                autoplay: true,
+                autoplaySpeed: 3000
+            });
+
+            // Resim Slider'ı (Üst Navigasyon)
+            $('.testimonial3_slider_thmb').slick({
+                slidesToShow: 3,
+                slidesToScroll: 1,
+                asNavFor: '.testimonial3_slider_items',
+                dots: false,
+                centerMode: true,
+                focusOnSelect: true,
+                arrows: false
+            });
+        }
+    });
+</script>

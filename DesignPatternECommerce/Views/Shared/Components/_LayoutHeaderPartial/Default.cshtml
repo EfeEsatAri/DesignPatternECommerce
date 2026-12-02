@@ -1,0 +1,133 @@
+﻿<header class="header_section position-relative header_2">
+    <!-- bottom header start -->
+    <div class="header_bottom_main">
+        <div class="container">
+            <!-- web menubar start-->
+            <div class="webMenu d-none d-lg-block">
+                <nav class="navbar navbar-expand-lg navbar-light">
+                    <!-- Logo -->
+                    <a class="navbar-brand" href="/Layout/Index">
+                        <img src="~/Organic/organic-html/assets/images/logo/logo.png" alt="Organi Logo">
+                    </a>
+
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                            aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <!-- Sadeleştirilmiş Menü -->
+                        <ul class="navbar-nav main_menu_list m-auto">
+                            <li class="nav-item px-3">
+                                <a class="nav-link" href="/Layout/Index">Ana Sayfa</a>
+                            </li>
+                            <li class="nav-item px-3">
+                                <a class="nav-link" href="/Product/Index">Ürünlerimiz</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Sağ İkonlar (Kullanıcı, Favoriler, Sepet) -->
+                    <div class="navbar_user me-2">
+                        <div class="navbar_user_icon">
+                            <ul class="list-unstyled d-flex mb-0">
+                                <li class="pe-2 position-relative dropdown">
+                                    <a href="#" class="text-decoration-none" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Kullanıcı Menüsü">
+                                        <i class="far fa-user"></i>
+                                    </a>
+
+                                    <div class="dropdown-menu dropdown-menu-end shadow border-0 rounded-3 p-0 mt-2" style="min-width: 230px; z-index: 1050;">
+                                        <div class="d-flex align-items-center gap-3 p-3 border-bottom">
+                                            <!-- Veritabanında resim tutmadan anonim insan silüeti -->
+                                            <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
+                                                 style="width: 46px; height: 46px; background-color: #e8f5e9; color: #2b5e2e;">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                                                    <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z" />
+                                                </svg>
+                                            </div>
+                                            <div>
+                                                <div class="fw-bold" style="color: #1b2e23;">
+                                                    @(Context.Session.GetString("UserFullName") ?? "Müşteri")
+                                                </div>
+                                                <small class="text-muted">Hoş Geldiniz</small>
+                                            </div>
+                                        </div>
+
+                                        <div class="list-group list-group-flush py-1">
+                                            <a asp-controller="Order" asp-action="Index"
+                                               class="list-group-item list-group-item-action border-0 d-flex align-items-center gap-2 py-2 px-3">
+                                                <span>📦</span>
+                                                <span>Geçmiş Siparişlerim</span>
+                                            </a>
+                                            <a asp-controller="Account" asp-action="Logout"
+                                               class="list-group-item list-group-item-action border-0 d-flex align-items-center gap-2 py-2 px-3 text-danger">
+                                                <span>🚪</span>
+                                                <span>Çıkış Yap</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="pe-2"><a href="#!"><i class="far fa-heart"></i></a></li>
+                                <li>
+                                    <a href="/Cart/Index" class="text-decoration-none">
+                                        <i class="fas fa-shopping-bag position-relative"></i>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+
+            <!-- mobile menubar start -->
+            <div class="mobileMenu d-block d-lg-none">
+                <nav class="navbar navbar-expand-lg navbar-light">
+                    <a class="navbar-brand" href="/Default/Index">
+                        <img src="~/Organic/organic-html/assets/images/logo/logo.png" alt="Organi Logo">
+                    </a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas"
+                            data-bs-target="#offcanvasScrolling" aria-controls="offcanvasScrolling"
+                            aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="offcanvas offcanvas-start" data-bs-scroll="true" data-bs-backdrop="false"
+                         tabindex="-1" id="offcanvasScrolling" aria-labelledby="offcanvasScrollingLabel">
+                        <div class="offcanvas-header">
+                            <button type="button" class="btn-close mobile_menu_close text-reset"
+                                    data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                        </div>
+                        <div class="offcanvas-body">
+                            <ul class="navbar-nav main_menu_list m-auto">
+                                <li class="nav-item pe-4">
+                                    <a class="nav-link active" href="/Default/Index">Ana Sayfa</a>
+                                </li>
+                                <li class="nav-item pe-4">
+                                    <a class="nav-link" href="/Product/Index">Ürünlerimiz</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="navbar_user me-2">
+                        <div class="navbar_user_icon">
+                            <ul class="list-unstyled d-flex mb-0">
+                                <li class="pe-2"><a href="#!"><i class="far fa-user"></i></a></li>
+                                <li class="pe-2"><a href="#!"><i class="far fa-heart"></i></a></li>
+                                <li>
+                                    <a href="#!">
+                                        <i class="fas fa-shopping-bag position-relative"
+                                           data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight"
+                                           aria-controls="offcanvasRight">
+                                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+                                        </i>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </div>
+</header>

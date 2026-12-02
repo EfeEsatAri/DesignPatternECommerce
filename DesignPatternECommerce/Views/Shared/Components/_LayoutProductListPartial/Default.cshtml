@@ -1,0 +1,99 @@
+﻿@using DesignPatternECommerce.Dtos.ProductDto
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model List<ResultProductDto>
+
+<section class="product_section home2_product_sec" data-aos="fade-up" data-aos-duration="2000">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="product_sec_content">
+                    <div class="product_sec_sub_title d-flex align-items-center pb-2">
+                        <i class="far fa-circle"></i>
+                        <i class="far fa-circle"></i>
+                        <i class="far fa-circle"></i>
+                        <span class="ps-1">ÇİFTLİĞİMİZDEN TAPTAZE</span>
+                    </div>
+                    <h2 class="product_sec_title pb-3">Organik Ürünlerimiz</h2>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center text-lg-end">
+                <a href="/Product/Index">
+                    <button type="button" class="btn custom_btn rounded-pill px-4 py-2 text-white">
+                        Daha Fazla Keşfet <i class="fas fa-long-arrow-alt-right ms-1"></i>
+                    </button>
+                </a>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var item in Model)
+            {
+                <div class="col-sm-6 col-md-6 col-xl-3">
+                    <div class="product_layout_2 overflow-hidden position-relative">
+                        <div class="product_layout_content bg-white position-relative">
+                            <div class="product_image_wrap">
+                                <a class="product_image d-flex justify-content-center align-items-center" href="/Product/ProductDetail/@item.ProductId">
+                                    <img class="pic-1" src="@item.ImageUrl" alt="@item.ProductName" style="height: 200px; object-fit: contain;">
+                                </a>
+                                <ul class="product_badge_group ul_li_block">
+                                    <li>
+                                        <span class="product_badge badge_meats position-absolute rounded-pill text-uppercase">
+                                            @item.CategoryName
+                                        </span>
+                                    </li>
+
+                                    @if (item.IsOrganic)
+                                    {
+                                        <li>
+                                            <span class="product_badge badge_discount position-absolute rounded-pill bg-success text-white">
+                                                ORGANİK
+                                            </span>
+                                        </li>
+                                    }
+                                    else
+                                    {
+                                        <li>
+                                            <span class="product_badge badge_discount position-absolute rounded-pill bg-danger text-white">
+                                                ORGANİK DEĞİL
+                                            </span>
+                                        </li>
+                                    }
+                                </ul>
+                                <ul class="product_action_btns ul_li_block d-flex">
+                                    <li>
+                                        <a class="tooltips" data-placement="top" title="Ürünü İncele" href="/Product/ProductDetail/@item.ProductId">
+                                            <i class="fas fa-search"></i>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="tooltips" data-placement="top" title="Sepete Ekle" href="#!">
+                                            <i class="fas fa-shopping-bag"></i>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="rating_wrap d-flex">
+                                <ul class="rating_star ul_li">
+                                    <li class="active"><i class="fas fa-star"></i></li>
+                                    <li class="active"><i class="fas fa-star"></i></li>
+                                    <li class="active"><i class="fas fa-star"></i></li>
+                                    <li class="active"><i class="fas fa-star"></i></li>
+                                    <li class="active"><i class="fas fa-star"></i></li>
+                                </ul>
+                                <span class="shop_review_text">( 5.0 )</span>
+                            </div>
+                            <div class="product_content">
+                                <h3 class="product_title">
+                                    <a href="/Product/ProductDetail/@item.ProductId">@item.ProductName</a>
+                                </h3>
+                                <div class="product_price">
+                                    <span class="sale_price pe-1">₺@item.Price.ToString("N2") / @item.Unit</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>

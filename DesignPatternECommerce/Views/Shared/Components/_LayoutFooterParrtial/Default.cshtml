@@ -1,0 +1,503 @@
+﻿<footer class="footer_section position-relative">
+    <div class="footer_section_wrap sec_top_space_50"
+         style="background-image: url('/Organic/organic-html/assets/images/footer/footer.png')">
+        <div class="container">
+            <div class="footer_top_content d-flex flex-column flex-lg-row justify-content-between align-items-center">
+                <div class="footer_top_logo">
+                    <a href="/Default/Index"><img src="~/Organic/organic-html/assets/images/logo/logo2.png" alt="Organi Logo"></a>
+                </div>
+                
+                <!-- Observer Abone Alanı -->
+                <!-- Footer Top Subscribe Butonu -->
+                <div class="footer_top_subs position-relative">
+                    <button type="button"
+                            class="btn custom_btn rounded-pill text-white px-5 py-3"
+                            data-bs-toggle="modal"
+                            data-bs-target="#subscriberRegisterModal">
+                        Abone Ol <i class="fas fa-leaf ms-2"></i>
+                    </button>
+                </div>
+
+                <!-- ==================== ÇİFTLİK TEMALI ABONE / REGİSTER MODAL ==================== -->
+                <div class="modal fade" id="subscriberRegisterModal" tabindex="-1" aria-labelledby="subscriberRegisterModalLabel" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered modal-lg">
+                        <div class="modal-content border-0 rounded-4 shadow-lg overflow-hidden">
+                            <div class="modal-body p-0">
+                                <div class="row g-0">
+
+                                    <!-- Sol Taraf: Çiftlik Temalı Görsel ve Bilgilendirme -->
+                                    <div class="col-lg-5 text-white p-4 d-flex flex-column justify-content-between position-relative"
+                                         style="background: linear-gradient(135deg, rgba(74,124,89,0.9), rgba(46,93,56,0.95)), url('/Organic/organic-html/assets/images/banner/banner5.png') center/cover no-repeat;">
+                                        <div>
+                                            <div class="d-flex align-items-center mb-3">
+                                                <i class="fas fa-seedling fa-2x me-2 text-warning"></i>
+                                                <h4 class="m-0 fw-bold text-white">Organi Çiftliği</h4>
+                                            </div>
+                                            <h5 class="fw-bold mb-3">Doğal Yaşama İlk Adımı Atın!</h5>
+                                            <p class="small opacity-75">
+                                                Ailemize katılarak tarlamızdan yeni hasat edilen taptaze organik ürünlerden ve özel indirimlerden anında haberdar olun.
+                                            </p>
+                                        </div>
+
+                                        <div class="border-top border-light pt-3 mt-4">
+                                            <ul class="list-unstyled small mb-0">
+                                                <li class="mb-2"><i class="fas fa-check-circle me-2 text-warning"></i> Yeni ürün bildirimleri</li>
+                                                <li class="mb-2"><i class="fas fa-check-circle me-2 text-warning"></i> Haftalık taze harman bülteni</li>
+                                                <li><i class="fas fa-check-circle me-2 text-warning"></i> Özel üye indirimleri</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+
+                                    <!-- Sağ Taraf: Kayıt Formu -->
+                                    <div class="col-lg-7 p-4 p-md-5 bg-white position-relative">
+                                        <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal" aria-label="Close"></button>
+
+                                        <div class="text-center mb-4">
+                                            <h3 class="fw-bold text-success mb-1">Abonelik Oluştur</h3>
+                                            <p class="text-muted small">Formu doldurarak hemen kayıt olabilirsiniz</p>
+                                        </div>
+
+                                        <form asp-controller="Register" asp-action="Subscribe" method="post">
+
+                                            <!-- Ad Soyad -->
+                                            <div class="mb-3">
+                                                <label class="form-label small text-secondary fw-semibold">Ad Soyad</label>
+                                                <div class="input-group flex-nowrap align-items-stretch">
+                                                    <span class="input-group-text bg-light border-end-0 d-flex align-items-center justify-content-center px-3" style="border-radius: 0.375rem 0 0 0.375rem;">
+                                                        <i class="far fa-user text-success"></i>
+                                                    </span>
+                                                    <input type="text" name="FullName" class="form-control bg-light border-start-0 flex-grow-1" style="box-shadow: none; width: auto;" placeholder="Örn: Merve Kaya" required />
+                                                </div>
+                                            </div>
+
+                                            <!-- E-Posta Adresi -->
+                                            <div class="mb-3">
+                                                <label class="form-label small text-secondary fw-semibold">E-Posta Adresi</label>
+                                                <div class="input-group flex-nowrap align-items-stretch">
+                                                    <span class="input-group-text bg-light border-end-0 d-flex align-items-center justify-content-center px-3" style="border-radius: 0.375rem 0 0 0.375rem;">
+                                                        <i class="far fa-envelope text-success"></i>
+                                                    </span>
+                                                    <input type="email" name="Email" class="form-control bg-light border-start-0 flex-grow-1" style="box-shadow: none; width: auto;" placeholder="ornek@organi.com" required />
+                                                </div>
+                                            </div>
+
+                                            <!-- Şifre -->
+                                            <div class="mb-4">
+                                                <label class="form-label small text-secondary fw-semibold">Şifre</label>
+                                                <div class="input-group flex-nowrap align-items-stretch">
+                                                    <span class="input-group-text bg-light border-end-0 d-flex align-items-center justify-content-center px-3" style="border-radius: 0.375rem 0 0 0.375rem;">
+                                                        <i class="fas fa-lock text-success"></i>
+                                                    </span>
+                                                    <input type="password" name="Password" class="form-control bg-light border-start-0 flex-grow-1" style="box-shadow: none; width: auto;" placeholder="••••••••" required />
+                                                </div>
+                                            </div>
+
+                                            <button type="submit" class="btn custom_btn w-100 rounded-pill py-3 text-white fw-bold shadow-sm">
+                                                Kaydol ve Abone Ol <i class="fas fa-arrow-right ms-2"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer_top_social">
+                    <ul class="list-unstyled d-flex justify-content-end">
+                        <li class="me-3"><a href="#!"><i class="fab fa-twitter"></i></a></li>
+                        <li class="me-3"><a href="#!"><i class="fab fa-facebook-f"></i></a></li>
+                        <li class="me-3"><a href="#!"><i class="fab fa-youtube"></i></a></li>
+                        <li><a href="#!"><i class="fab fa-instagram"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer_inner_content sec_space_xs_70">
+                <div class="footer_inner_content_wrap">
+                    <div class="row justify-content-center">
+                        <div class="col-md-6 col-lg-3">
+                            <div class="footer_inner_choose_content">
+                                <div class="footer_inner_choose_title">
+                                    <h4>
+                                        <a href="#!" class="text-white">Neden Bizi Seçmelisiniz?</a>
+                                    </h4>
+                                </div>
+                                <div class="footer_inner_choose_desc pt-2">
+                                    <p>
+                                        Sizlere tarlamızdan doğrudan sofralarınıza en taze, %100 organik ve sertifikalı doğal ürünleri en uygun fiyatlarla sunuyoruz.
+                                    </p>
+                                </div>
+                                <div class="footer_inner_choose">
+                                    <a href="javascript:void(0);" onclick="openAboutModal(event)" class="organi-footer-btn">
+                                        Daha Fazla Bilgi <span class="arrow">→</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 col-lg-3">
+                            <div class="footer_inner_info_content">
+                                <div class="footer_inner_info_title">
+                                    <h4>
+                                        <a href="#!" class="text-white">Kurumsal</a>
+                                    </h4>
+                                </div>
+                                <div class="footer_inner_info_item pt-2">
+                                    <ul class="list-unstyled">
+                                        <li><a href="javascript:void(0);" onclick="openAboutModal(event)">Hakkımızda</a></li>
+                                        <li><a href="#!">Teslimat Bilgileri</a></li>
+                                        <li><a href="#!">Gizlilik Politikası</a></li>
+                                        <li><a href="#!">Şartlar & Koşullar</a></li>
+                                        <li><a href="#!">İade Politikası</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 col-lg-3">
+                            <div class="footer_inner_acct_content">
+                                <div class="footer_inner_acct_title">
+                                    <h4>
+                                        <a href="#!" class="text-white">Hesabım</a>
+                                    </h4>
+                                </div>
+                                <div class="footer_inner_acct_item pt-2">
+                                    <ul class="list-unstyled">
+                                        <li><a href="#!">Hesabım</a></li>
+                                        <li><a href="#!">Alışveriş Sepeti</a></li>
+                                        <li><a href="#!">Favorilerim</a></li>
+                                        <li><a href="#!">Sipariş Geçmişi</a></li>
+                                        <li><a href="#!">Kargo Takibi</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 col-lg-3">
+                            <div class="footer_inner_cotc_content">
+                                <div class="footer_inner_ctc_title">
+                                    <h4>
+                                        <a href="#!" class="text-white">İletişim</a>
+                                    </h4>
+                                </div>
+                                <div class="footer_inner_ctc_info pt-2 text-white">
+                                    <p>
+                                        Adres: <font>İstanbul, Türkiye</font>
+                                    </p>
+                                    <p>
+                                        E-Posta: <font>info@organi.com</font>
+                                    </p>
+                                    <p>
+                                        Telefon: <font>+90 (212) 000 00 00</font>
+                                    </p>
+                                    <div class="footer_inner_payment_ctc">
+                                        <div class="footer_inner_payment_title">
+                                            <h5 class="text-white">Ödeme Yöntemleri</h5>
+                                        </div>
+                                        <div class="footer_inner_payment_thumb pt-3">
+                                            <a href="#!">
+                                                <img src="~/Organic/organic-html/assets/images/payment/payment.png" alt="Ödeme Yöntemleri">
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer_bootom_content">
+                <div class="footer_bootom_wrap">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="footer_bootom_copyright">
+                                    <p>Telif Hakkı © @DateTime.Now.Year <font>ORGANI</font> Tüm hakları saklıdır.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="footer_bootom_privicy_cont d-flex justify-content-center align-items-center">
+                                    <div class="footer_bootom_privicy pe-5">
+                                        <a href="#!">
+                                            <p class="priv position-relative">Gizlilik Politikası</p>
+                                        </a>
+                                    </div>
+                                    <div class="footer_bootom_terms pe-5">
+                                        <p class="position-relative">Kullanım Şartları</p>
+                                    </div>
+                                    <div class="footer_bootom_refunds">
+                                        <p>Satış ve İadeler</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="organiAboutModal" class="organi-modal-overlay" onclick="closeAboutModalOutside(event)">
+        <div class="organi-modal-box">
+            <!-- Kapatma Butonu -->
+            <button type="button" class="organi-modal-close" onclick="closeAboutModal()" aria-label="Kapat">&times;</button>
+
+            <!-- Üst Banner / Başlık -->
+            <div class="organi-modal-header">
+                <span class="organi-badge">🌿 %100 Doğal & Sertifikalı</span>
+                <h3>Tarladan Sofranıza Organik Lezzetler</h3>
+                <p>Organi Fresh Product Hikayesi</p>
+            </div>
+
+            <!-- İçerik -->
+            <div class="organi-modal-body">
+                <p>
+                    <strong>Organi</strong> olarak, mevsiminde özenle yetiştirilen, hiçbir kimyasal katkı ve koruyucu içermeyen doğal sebze ve meyveleri doğrudan yerel üreticilerimizden sofralarınıza ulaştırıyoruz.
+                </p>
+
+                <div class="organi-features">
+                    <div class="organi-feature-item">
+                        <span class="icon">🌱</span>
+                        <div>
+                            <strong>Günlük Taze Hasat</strong>
+                            <small>Siparişiniz üzerine dalından toplanır.</small>
+                        </div>
+                    </div>
+                    <div class="organi-feature-item">
+                        <span class="icon">📜</span>
+                        <div>
+                            <strong>Organik Sertifikalı</strong>
+                            <small>Tamamen doğal tarım standartlarına uygun.</small>
+                        </div>
+                    </div>
+                    <div class="organi-feature-item">
+                        <span class="icon">🚚</span>
+                        <div>
+                            <strong>Hızlı & Güvenli Teslimat</strong>
+                            <small>Tazeliğini kaybetmeden kapınıza gelir.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alt Butonlar -->
+            <div class="organi-modal-footer">
+                <a href="/Product/Index" class="organi-btn-primary">Ürünlerimizi İncele</a>
+                <button type="button" class="organi-btn-secondary" onclick="closeAboutModal()">Kapat</button>
+            </div>
+        </div>
+    </div>
+    <style>
+        .organi-footer-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 14px;
+            padding: 10px 22px;
+            background-color: #7fad39;
+            color: #ffffff !important;
+            font-size: 13.5px;
+            font-weight: 600;
+            text-decoration: none !important;
+            border-radius: 25px;
+            border: 1px solid #7fad39;
+            box-shadow: 0 6px 16px rgba(127, 173, 57, 0.25);
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+            .organi-footer-btn:hover {
+                background-color: #6d982e;
+                border-color: #6d982e;
+                color: #ffffff !important;
+                transform: translateY(-2px);
+                box-shadow: 0 8px 20px rgba(127, 173, 57, 0.38);
+            }
+
+            .organi-footer-btn .arrow {
+                transition: transform 0.25s ease;
+            }
+
+            .organi-footer-btn:hover .arrow {
+                transform: translateX(4px);
+            }
+        .organi-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(18, 32, 23, 0.72);
+            backdrop-filter: blur(4px);
+            z-index: 99999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeInModal 0.25s ease;
+        }
+
+            .organi-modal-overlay.show {
+                display: flex;
+            }
+
+        .organi-modal-box {
+            background: #ffffff;
+            max-width: 560px;
+            width: 100%;
+            border-radius: 18px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+            animation: slideUpModal 0.3s ease;
+        }
+
+        .organi-modal-close {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            font-size: 22px;
+            line-height: 1;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+            .organi-modal-close:hover {
+                background: rgba(255, 255, 255, 0.35);
+            }
+
+        .organi-modal-header {
+            background: linear-gradient(135deg, #2b5e2e 0%, #689f38 100%);
+            color: #ffffff;
+            padding: 28px 28px 22px;
+        }
+
+        .organi-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.18);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .organi-modal-header h3 {
+            margin: 0 0 4px;
+            font-size: 22px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .organi-modal-header p {
+            margin: 0;
+            font-size: 14px;
+            opacity: 0.9;
+            color: #e8f5e9;
+        }
+
+        .organi-modal-body {
+            padding: 24px 28px;
+            color: #333333;
+            font-size: 14.5px;
+            line-height: 1.6;
+        }
+
+        .organi-features {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .organi-feature-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: #f5f9f4;
+            border: 1px solid #e1ede0;
+            padding: 12px 14px;
+            border-radius: 12px;
+        }
+
+            .organi-feature-item .icon {
+                font-size: 22px;
+            }
+
+            .organi-feature-item strong {
+                display: block;
+                color: #1f4222;
+                font-size: 14px;
+            }
+
+            .organi-feature-item small {
+                color: #5c705e;
+                font-size: 12.5px;
+            }
+
+        .organi-modal-footer {
+            padding: 16px 28px 22px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            border-top: 1px solid #eef3ee;
+        }
+
+        .organi-btn-primary {
+            background: #7fad39;
+            color: #ffffff !important;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+            .organi-btn-primary:hover {
+                background: #6a942c;
+            }
+
+        .organi-btn-secondary {
+            background: #eef2ee;
+            color: #333333;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+            .organi-btn-secondary:hover {
+                background: #dfe6df;
+            }
+
+        @@keyframes fadeInModal {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @@keyframes slideUpModal {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</footer>

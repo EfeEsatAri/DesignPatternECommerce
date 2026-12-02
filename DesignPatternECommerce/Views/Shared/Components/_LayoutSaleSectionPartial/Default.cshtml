@@ -1,0 +1,47 @@
+﻿@using DesignPatternECommerce.Dtos.SaleSectionDto
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model ResultSaleSectionDto
+
+<section class="sale2_section" data-aos="fade-up" data-aos-duration="2000">
+    <div class="sale2_section_wrap sec_space_small d-flex justify-content-center align-items-center"
+         style="background-image: url('@Url.Content(string.IsNullOrEmpty(Model.BackgroundImageUrl) ? "~/Organic/organic-html/assets/images/banner/banner5.png" : Model.BackgroundImageUrl)');">
+        <div class="container">
+            <div class="row justify-content-center align-items-center">
+                <!-- Sol Taraf: Görsel -->
+                <div class="col-lg-6">
+                    <div class="sale_pro_thumb d-none d-lg-block">
+                        <img src="@Url.Content(string.IsNullOrEmpty(Model.ImageUrl) ? "~/Organic/organic-html/assets/images/product/product19.png" : Model.ImageUrl)" alt="@Model.Title">
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="sale2_content_wrap ps-3">
+                        <div class="product_sec_sub_title d-flex align-items-center pb-2">
+                            <i class="far fa-circle"></i>
+                            <i class="far fa-circle"></i>
+                            <i class="far fa-circle"></i>
+                            <span class="px-2 text-uppercase">@Model.SubTitle</span>
+                        </div>
+                        <div class="sale2_title py-2">
+                            <h2>@Model.Title</h2>
+                        </div>
+                        <div class="sale2_desc">
+                            <p>@Model.Description</p>
+                        </div>
+                        <div class="countdown_box py-2">
+                            <ul class="countdown_timer ul_li" data-countdown="@Model.EndDate.ToString("yyyy/MM/dd")"></ul>
+                        </div>
+                        <div class="sale2_btn load_more_1">
+                            <a href="/Product/Index">
+                                <button type="button" class="btn custom_btn rounded-pill px-5 py-3 text-white">
+                                    Daha Fazla Keşfet
+                                    <i class="fas fa-long-arrow-alt-right ms-1"></i>
+                                </button>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,280 @@
+﻿@model IEnumerable<DesignPatternECommerce.Entities.Product>
+@{
+    ViewData["Title"] = "Ürünlerimiz";
+    Layout = "~/Views/Shared/_UILayout.cshtml";
+    var categories = ViewBag.Categories as IEnumerable<dynamic> ?? Enumerable.Empty<dynamic>();
+    int? selectedCategoryId = ViewBag.SelectedCategoryId;
+    bool onlyOrganic = ViewBag.OnlyOrganic ?? false;
+    string search = ViewBag.Search as string ?? "";
+    string fallbackImage = "https://images.unsplash.com/photo-1610832958506-aa56368176cf?q=80&w=500&auto=format&fit=crop";
+}
+
+<section class="py-5" style="background-color: #f8fbf7;">
+    <div class="container">
+        <!-- Üst Başlık -->
+        <div class="text-center mb-4">
+            <span class="badge rounded-pill px-3 py-2 mb-2" style="background-color: #e8f5e9; color: #2b5e2e;">
+                🌿 Tarladan Sofraya Doğal Lezzetler
+            </span>
+            <h2 class="fw-bold" style="color: #1b2e23;">Organik Ürünlerimiz</h2>
+            <p class="text-muted mb-0">Mevsiminde hasat edilen sertifikalı sebze ve meyveleri keşfedin.</p>
+        </div>
+
+        @if (TempData["CartError"] != null)
+        {
+            <div class="alert alert-warning alert-dismissible fade show rounded-4 shadow-sm mb-4" role="alert">
+                @TempData["CartError"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+            </div>
+        }
+
+        <!-- Filtre & Arama Barı -->
+        <form method="get" asp-controller="Product" asp-action="Index" class="card border-0 shadow-sm rounded-4 p-3 mb-4">
+            <div class="row g-2 align-items-center">
+                <div class="col-md-4">
+                    <input type="text" name="search" value="@search" class="form-control rounded-pill px-3"
+                           placeholder="Ürün adı ara (Örn: Domates, Elma)..." />
+                </div>
+
+                <div class="col-md-4">
+                    <select name="categoryId" id="categorySelect" class="form-select rounded-pill px-3 no-nice-select">
+                        <option value="">Tüm Kategoriler</option>
+                        @foreach (var cat in categories)
+                        {
+                            var catId = (int)cat.CategoryId;
+                            var catName = (string)cat.CategoryName;
+                            if (selectedCategoryId == catId)
+                            {
+                                <option value="@catId" selected>@catName</option>
+                            }
+                            else
+                            {
+                                <option value="@catId">@catName</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <div class="form-check ms-2">
+                        <input class="form-check-input" type="checkbox" name="onlyOrganic" value="true" id="onlyOrganicCheck" @(onlyOrganic ? "checked" : "") />
+                        <label class="form-check-label small fw-semibold" for="onlyOrganicCheck">
+                            Sadece Organik
+                        </label>
+                    </div>
+                </div>
+
+                <div class="col-md-2 d-grid">
+                    <button type="submit" class="btn rounded-pill text-white fw-semibold" style="background-color: #7fad39;">
+                        Filtrele
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <!-- Ürün Kartları -->
+        <div class="row g-4">
+            @if (Model != null && Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    var imgSrc = string.IsNullOrWhiteSpace(item.ImageUrl) ? fallbackImage : item.ImageUrl;
+                    <div class="col-sm-6 col-md-4 col-lg-3">
+                        <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden product-ui-card">
+                            <div class="position-relative" style="height: 200px; background-color: #eef5ec;">
+                                <img src="@imgSrc" alt="@item.ProductName" class="w-100 h-100" style="object-fit: cover;" />
+                                @if (item.IsOrganic)
+                                {
+                                    <span class="badge position-absolute top-0 start-0 m-2 rounded-pill px-2 py-1"
+                                          style="background-color: #2b5e2e; color: #fff;">
+                                        🌿 Organik
+                                    </span>
+                                }
+                                @if (item.Stock <= 0)
+                                {
+                                    <span class="badge bg-danger position-absolute top-0 end-0 m-2 rounded-pill px-2 py-1">
+                                        Tükendi
+                                    </span>
+                                }
+                            </div>
+
+                            <div class="card-body d-flex flex-column justify-content-between p-3">
+                                <div>
+                                    <h6 class="fw-bold mb-1" style="color: #1b2e23;">@item.ProductName</h6>
+                                    <small class="text-muted d-block mb-2">
+                                        Stok: <strong>@item.Stock @item.Unit</strong>
+                                    </small>
+                                </div>
+
+                                <div class="d-flex align-items-center justify-content-between pt-2 border-top">
+                                    <div>
+                                        <span class="fw-bold fs-5" style="color: #2b5e2e;">@item.Price.ToString("C2")</span>
+                                        <small class="text-muted">/ @item.Unit</small>
+                                    </div>
+
+                                    @if (item.Stock > 0)
+                                    {
+                                        <button type="button"
+                                                class="btn btn-sm rounded-pill px-3 text-white fw-semibold"
+                                                style="background-color: #7fad39;"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#addToCartModal"
+                                                data-product-id="@item.ProductId"
+                                                data-product-name="@item.ProductName"
+                                                data-unit="@item.Unit"
+                                                data-stock="@item.Stock">
+                                            Sepete Ekle
+                                        </button>
+                                    }
+                                    else
+                                    {
+                                        <button type="button" class="btn btn-sm btn-secondary rounded-pill px-3" disabled>
+                                            Stok Yok
+                                        </button>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-12">
+                    <div class="alert alert-light border text-center py-5 rounded-4">
+                        <h5 class="fw-bold text-muted mb-1">Aradığınız kriterlere uygun ürün bulunamadı</h5>
+                        <p class="text-muted small mb-3">Filtreleri temizleyerek tüm organik ürünleri görüntüleyebilirsiniz.</p>
+                        <a asp-controller="Product" asp-action="Index" class="btn btn-sm btn-outline-success rounded-pill px-3">
+                            Tüm Ürünleri Göster
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Tam Sayı Miktar Sorma Modalı -->
+<div class="modal fade" id="addToCartModal" tabindex="-1" aria-labelledby="addToCartModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow">
+            <form asp-controller="Cart" asp-action="AddToCart" method="post" id="modalAddToCartForm">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold" id="addToCartModalLabel" style="color: #1b2e23;">
+                        Sepete Ekle
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                </div>
+
+                <div class="modal-body pt-3">
+                    <input type="hidden" name="productId" id="modalProductId" />
+
+                    <div class="mb-2">
+                        <span class="text-muted small">Ürün:</span>
+                        <strong id="modalProductName" class="ms-1" style="color: #1b2e23;"></strong>
+                    </div>
+
+                    <div class="mb-3">
+                        <span class="text-muted small">Mevcut Stok:</span>
+                        <strong id="modalProductStockText" class="ms-1 text-success"></strong>
+                    </div>
+
+                    <label for="modalQuantityInput" class="form-label fw-semibold">
+                        Kaç <span id="modalUnitLabel" class="text-success fw-bold"></span> almak istersiniz? (Tam sayı)
+                    </label>
+
+                    <div class="input-group">
+                        <input type="number"
+                               name="quantity"
+                               id="modalQuantityInput"
+                               class="form-control form-control-lg text-center fw-bold"
+                               value="1"
+                               min="1"
+                               step="1"
+                               required />
+                        <span class="input-group-text fw-semibold" id="modalUnitAddon"></span>
+                    </div>
+                    <small class="text-muted d-block mt-2">
+                        Sadece tam sayı değer girebilirsiniz (örneğin: 1, 5, 50).
+                    </small>
+                </div>
+
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">
+                        İptal
+                    </button>
+                    <button type="submit" class="btn rounded-pill px-4 text-white fw-semibold" style="background-color: #7fad39;">
+                        Sepete Ekle
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            if (window.jQuery && $.fn.niceSelect) {
+                var $sel = $("#categorySelect");
+                $sel.niceSelect("destroy");
+                $sel.next(".nice-select").remove();
+                $sel.show().css("display", "block");
+            }
+
+            var addToCartModal = document.getElementById("addToCartModal");
+            if (addToCartModal) {
+                addToCartModal.addEventListener("show.bs.modal", function (event) {
+                    var button = event.relatedTarget;
+                    if (!button) return;
+
+                    var productId = button.getAttribute("data-product-id");
+                    var productName = button.getAttribute("data-product-name");
+                    var unit = button.getAttribute("data-unit") || "Adet";
+                    var stock = parseInt(button.getAttribute("data-stock") || "1", 10);
+
+                    document.getElementById("modalProductId").value = productId;
+                    document.getElementById("modalProductName").textContent = productName;
+                    document.getElementById("modalProductStockText").textContent = stock + " " + unit;
+                    document.getElementById("modalUnitLabel").textContent = unit;
+                    document.getElementById("modalUnitAddon").textContent = unit;
+
+                    var qtyInput = document.getElementById("modalQuantityInput");
+                    qtyInput.value = 1;
+                    qtyInput.min = 1;
+                    qtyInput.max = stock;
+                });
+            }
+
+            var qtyInputEl = document.getElementById("modalQuantityInput");
+            if (qtyInputEl) {
+                qtyInputEl.addEventListener("keydown", function (e) {
+                    if (e.key === "." || e.key === "," || e.key === "-" || e.key === "e" || e.key === "E") {
+                        e.preventDefault();
+                    }
+                });
+            }
+        });
+    </script>
+
+    <style>
+        #categorySelect.no-nice-select {
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+
+            #categorySelect.no-nice-select + .nice-select {
+                display: none !important;
+            }
+
+        .product-ui-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+            .product-ui-card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 12px 24px rgba(27, 46, 35, 0.1) !important;
+            }
+    </style>
+}

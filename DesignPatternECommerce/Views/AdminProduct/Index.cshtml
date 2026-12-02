@@ -1,0 +1,141 @@
+﻿@model IEnumerable<DesignPatternECommerce.Entities.Product>
+
+@{
+    ViewData["Title"] = "Organik Ürün Yönetimi";
+    Layout = "~/Views/Admin/AdminLayout.cshtml";
+    var discountType = ViewBag.DiscountType as string ?? "None";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>🌾 Organik Çiftlik - Ürün Yönetim Paneli</h2>
+        <a asp-action="Create" class="btn btn-success fw-bold">+ Yeni Organik Ürün Ekle</a>
+    </div>
+    <hr />
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <strong>Başarılı!</strong> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <!-- STRATEGY PATTERN FİLTRE PANELİ -->
+    <div class="card mb-4 border-primary shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h5 class="card-title mb-0">🎯 Strategy Pattern: Dinamik Fiyatlandırma Yönetimi</h5>
+        </div>
+        <div class="card-body bg-light">
+            <p class="card-text">Şu an Aktif Uygulanan Strateji: <span class="badge bg-dark fs-6">@ViewBag.SelectedStrategy</span></p>
+
+            <div class="btn-group w-100" role="group">
+                <a asp-action="Index" asp-route-discountType="None"
+                   class="btn @(discountType == "None" ? "btn-primary" : "btn-outline-primary")">
+                    Standart Fiyat (İndirim Yok)
+                </a>
+                <a asp-action="Index" asp-route-discountType="Organic"
+                   class="btn @(discountType == "Organic" ? "btn-success" : "btn-outline-success")">
+                    %15 Organik Ürün Teşvik İndirimi
+                </a>
+                <a asp-action="Index" asp-route-discountType="Bulk"
+                   class="btn @(discountType == "Bulk" ? "btn-warning" : "btn-outline-warning")">
+                    %20 Toplu Stok İndirimi (Stok >= 50)
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ÜRÜN TABLOSU -->
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-hover table-striped mb-0 align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>#ID</th>
+                        <th>Ürün Adı</th>
+                        <th>Organik Durumu</th>
+                        <th>Stok Miktarı</th>
+                        <th>Birim Fiyat</th>
+                        <th>Görsel</th>
+                        <th>Strateji Sonrası Fiyat</th>
+                        <th class="text-center">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            // Stratejiye göre View üzerinde indirimli fiyat simülasyonu
+                            decimal finalPrice = item.Price;
+                            if (discountType == "Organic" && item.IsOrganic)
+                            {
+                                finalPrice = item.Price * 0.85m;
+                            }
+                            else if (discountType == "Bulk" && item.Stock >= 50)
+                            {
+                                finalPrice = item.Price * 0.80m;
+                            }
+
+                            <tr>
+                                <td>@item.ProductId</td>
+                                <td><strong>@item.ProductName</strong></td>
+                                <td>
+                                    @if (item.IsOrganic)
+                                    {
+                                        <span class="badge bg-success">🌿 Evet (Sertifikalı)</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">Hayır</span>
+                                    }
+                                </td>
+                                <td>@item.Stock @item.Unit</td>
+                                <td>@item.Price.ToString("C2")</td>
+                                <td>
+                                    <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? "https://images.unsplash.com/photo-1610832958506-aa56368176cf?q=80&w=500&auto=format&fit=crop" : item.ImageUrl)"
+                                         alt="@item.ProductName"
+                                         class="rounded border"
+                                         style="width: 50px; height: 50px; object-fit: cover;" />
+                                </td>
+                                <td>
+                                    @if (finalPrice < item.Price)
+                                    {
+                                        <span class="text-danger fw-bold fs-5">@finalPrice.ToString("C2")</span>
+                                        <span class="badge bg-danger ms-1">İndirimli</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="fw-bold">@finalPrice.ToString("C2")</span>
+                                    }
+                                </td>
+                                <td class="text-center">
+                                    <a asp-controller="AdminProduct"
+                                       asp-action="Update"
+                                       asp-route-id="@item.ProductId"
+                                       class="btn btn-sm btn-warning me-1">
+                                        Güncelle
+                                    </a>
+                                    <a asp-controller="AdminProduct"
+                                       asp-action="Delete"
+                                       asp-route-id="@item.ProductId"
+                                       class="btn btn-sm btn-danger"
+                                       onclick="return confirm('@item.ProductName ürününü silmek istediğinize emin misiniz?');">
+                                        Sil
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center py-4 text-muted">Henüz kayıtlı bir ürün bulunamadı. Yeni ürün ekleyebilirsiniz.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,123 @@
+﻿@using DesignPatternECommerce.Dtos.QualitySectionDto
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model List<ResultQualitySectionDto>
+
+@{
+    // Sol ve Sağ taraftaki elemanları ayırıyoruz
+    var leftItems = Model.Where(x => x.Position == "Left").ToList();
+    var rightItems = Model.Where(x => x.Position == "Right").ToList();
+
+    // Sol Taraf (1: Üst Sol, 2: Alt Sol)
+    var item1 = leftItems.ElementAtOrDefault(0);
+    var item3 = leftItems.ElementAtOrDefault(1);
+
+    // Sağ Taraf (1: Üst Sağ, 2: Alt Sağ)
+    var item2 = rightItems.ElementAtOrDefault(0);
+    var item4 = rightItems.ElementAtOrDefault(1);
+}
+
+<section class="quality_section2 position-relative sec_space_small" data-aos="fade-up" data-aos-duration="2000">
+    <div class="quality_section_wrap2">
+        <div class="container">
+            <div class="quality_top_content text-center">
+                <div class="quality_sub_title d-flex justify-content-center align-items-center pb-2">
+                    <i class="far fa-circle"></i>
+                    <i class="far fa-circle"></i>
+                    <i class="far fa-circle"></i>
+                    <span class="px-2">ÇİFTLİĞİMİZDEN TAPTAZE</span>
+                    <i class="far fa-circle"></i>
+                    <i class="far fa-circle"></i>
+                    <i class="far fa-circle"></i>
+                </div>
+                <div class="quality_top_title2 pb-5">
+                    <h2>Taze Ürünler</h2>
+                </div>
+            </div>
+
+            <div class="quality_inner_content2 position-relative">
+
+                <!-- 1. Üst Sol Blok -->
+                @if (item1 != null)
+                {
+                    <div class="quality_content2_img1 position-absolute d-flex justify-content-center align-items-center text-end" data-aos="fade-left" data-aos-duration="1000">
+                        <div class="quality_text">
+                            <div class="quality_title2">
+                                <h4 class="text-uppercase">@item1.Title</h4>
+                            </div>
+                            <div class="quality_desc2">
+                                <p>@item1.Description</p>
+                            </div>
+                        </div>
+                        <div class="quality_img2 d-flex justify-content-center align-items-center ms-4">
+                            <img src="@item1.IconUrl" alt="@item1.Title" />
+                        </div>
+                    </div>
+                }
+
+                <!-- 2. Üst Sağ Blok -->
+                @if (item2 != null)
+                {
+                    <div class="quality_content2_img2 position-absolute d-flex justify-content-center align-items-center" data-aos="fade-left" data-aos-duration="1500">
+                        <div class="quality_img2 d-flex justify-content-center align-items-center me-4">
+                            <img src="@item2.IconUrl" alt="@item2.Title" />
+                        </div>
+                        <div class="quality_text">
+                            <div class="quality_title2">
+                                <h4 class="text-uppercase">@item2.Title</h4>
+                            </div>
+                            <div class="quality_desc2">
+                                <p>@item2.Description</p>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+                <!-- Ortadaki Ana Şişe Görseli -->
+                <div class="quality_middle_gallery2 img_moving_anim1 text-center">
+                    <img src="~/Organic/organic-html/assets/images/category/cat13.png" alt="main_product" />
+                </div>
+
+                <!-- 3. Alt Sol Blok -->
+                @if (item3 != null)
+                {
+                    <div class="quality_content2_img3 position-absolute d-flex justify-content-center align-items-center" data-aos="fade-right" data-aos-duration="1000">
+                        <div class="quality_text text-end">
+                            <div class="quality_title2">
+                                <h4 class="text-uppercase">@item3.Title</h4>
+                            </div>
+                            <div class="quality_desc2">
+                                <p>@item3.Description</p>
+                            </div>
+                        </div>
+                        <div class="quality_img2 d-flex justify-content-center align-items-center ms-4">
+                            <img src="@item3.IconUrl" alt="@item3.Title" />
+                        </div>
+                    </div>
+                }
+
+                <!-- 4. Alt Sağ Blok -->
+                @if (item4 != null)
+                {
+                    <div class="quality_content2_img4 position-absolute d-flex justify-content-center align-items-center" data-aos="fade-right" data-aos-duration="1500">
+                        <div class="quality_img2 d-flex justify-content-center align-items-center me-4">
+                            <img src="@item4.IconUrl" alt="@item4.Title" />
+                        </div>
+                        <div class="quality_text">
+                            <div class="quality_title2">
+                                <h4 class="text-uppercase">@item4.Title</h4>
+                            </div>
+                            <div class="quality_desc2">
+                                <p>@item4.Description</p>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+            </div> <!-- /quality_inner_content2 -->
+        </div> <!-- /container -->
+    </div> <!-- /quality_section_wrap2 -->
+    <!-- Yan Dekoratif Yaprak Görselleri -->
+    <img class="quality2_left_thumb position-absolute" src="~/Organic/organic-html/assets/images/shapes/shape19.png" alt="shape" />
+    <img class="quality2_righttop_thumb position-absolute" src="~/Organic/organic-html/assets/images/shapes/shape7.png" alt="shape" />
+    <img class="quality2_rightbottom_thumb position-absolute" src="~/Organic/organic-html/assets/images/shapes/shape10.png" alt="shape" />
+</section>

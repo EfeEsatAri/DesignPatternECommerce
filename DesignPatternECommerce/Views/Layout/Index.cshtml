@@ -1,0 +1,40 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+    @await Component.InvokeAsync("_LayoutHeadPartial")
+<body>
+    <div class="body-wrap overflow-hidden">
+        <div class="backtotop">
+            <a href="#!" class="scroll">
+                <i class="far fa-arrow-up fw-bold"></i>
+            </a>
+        </div>
+        @await Component.InvokeAsync("_LayoutHeaderPartial")
+        <main>
+            @await Component.InvokeAsync("_LayoutBannerSectionPartial")
+            @await Component.InvokeAsync("_LayoutProductSectionPartial")
+            @await Component.InvokeAsync("_LayoutQualitySectionPartial")
+            @await Component.InvokeAsync("_LayoutProductListPartial")
+            @await Component.InvokeAsync("_LayoutBlogSectionPartial")
+            @await Component.InvokeAsync("_LayoutSaleSectionPartial")
+            @await Component.InvokeAsync("_LayoutTestimonialPartial")
+            @await Component.InvokeAsync("_LayoutInstagramPartial")
+            <section class="brand_section sec_bottom_space_50" data-aos="fade-up" data-aos-duration="2000">
+                <div class="container">
+                    <div class="brand_thumb text-center">
+                        <img src="~/Organic/organic-html/assets/images/brands/brand1.png" alt="image_not_found">
+                    </div>
+                </div>
+            </section>
+        </main>
+        @await Component.InvokeAsync("_LayoutFooterParrtial")
+@*         @await Component.InvokeAsync("_LayoutQuickPartial")
+ *@
+    </div>
+    @await Component.InvokeAsync("_LayoutScriptPartial")
+</body>
+</html>

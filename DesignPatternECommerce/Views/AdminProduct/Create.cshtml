@@ -1,0 +1,83 @@
+﻿@model DesignPatternECommerce.Entities.Product
+
+@{
+	ViewData["Title"] = "Yeni Ürün Ekle";
+	Layout = "~/Views/Admin/AdminLayout.cshtml";
+}
+
+<div class="container mt-4" style="max-width: 650px;">
+	<div class="card shadow">
+		<div class="card-header bg-success text-white">
+			<h4 class="card-title mb-0">🥦 Yeni Organik Ürün Ekle</h4>
+		</div>
+		<div class="card-body">
+
+			<!-- CHAIN OF RESPONSIBILITY HATA MESAJLARI BURAYA YANSIR -->
+			@if (!ViewData.ModelState.IsValid)
+			{
+				<div class="alert alert-danger">
+					<h6 class="alert-heading">⚠️ Doğrulama Hatası (Chain of Responsibility):</h6>
+					<div asp-validation-summary="All" class="mb-0"></div>
+				</div>
+			}
+
+			<form asp-action="Create" method="post">
+				<div class="mb-3">
+					<label class="form-label font-weight-bold">Ürün Adı</label>
+					<input asp-for="ProductName" class="form-control" placeholder="Örn: Organik Amasya Elması" />
+				</div>
+
+				<div class="row">
+					<div class="col-md-6 mb-3">
+						<label class="form-label">Birim Fiyatı (TL)</label>
+						<input asp-for="Price" type="number" step="0.01" class="form-control" placeholder="Örn: 45.50" />
+					</div>
+
+					<div class="col-md-6 mb-3">
+						<label class="form-label">Stok Miktarı</label>
+						<input asp-for="Stock" type="number" class="form-control" placeholder="Örn: 100" />
+					</div>
+				</div>
+
+				<div class="mb-3">
+					<label class="form-label">Ürün Kategorisi</label>
+					<select asp-for="CategoryId" class="form-select">
+						<option value="">-- Kategori Seçiniz --</option>
+						@if (ViewBag.Categories != null)
+						{
+							foreach (var category in ViewBag.Categories)
+							{
+								<option value="@category.CategoryId">@category.CategoryName</option>
+							}
+						}
+					</select>
+				</div>
+
+				<div class="mb-3">
+					<label class="form-label">Satış Birimi</label>
+					<input asp-for="Unit" class="form-control" placeholder="Örn: Kg, Demet, Kasa, Adet" />
+				</div>
+
+				<div class="mb-3">
+					<label class="form-label">Ürün Görsel URL'si (İsteğe Bağlı)</label>
+					<input asp-for="ImageUrl" class="form-control" placeholder="Örn: https://site.com/resim.jpg veya boş bırakabilirsiniz" />
+					<small class="form-text text-muted">Boş bırakılırsa otomatik varsayılan organik ürün görseli atanacaktır.</small>
+				</div>
+
+				<div class="form-check mb-4">
+					<input asp-for="IsOrganic" class="form-check-input" type="checkbox" id="isOrganicCheck" />
+					<label class="form-check-label" for="isOrganicCheck">
+						Sertifikalı Organik Ürün mü?
+					</label>
+				</div>
+
+				<div class="d-flex justify-content-between">
+					<a asp-action="Index" class="btn btn-secondary">İptal / Geri Dön</a>
+					<button type="submit" class="btn btn-success fw-bold">
+						Kaydet (Chain & Observer Tetikle)
+					</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>

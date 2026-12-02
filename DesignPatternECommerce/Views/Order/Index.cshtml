@@ -1,0 +1,150 @@
+﻿@model IEnumerable<DesignPatternECommerce.Entities.Order>
+@{
+    ViewData["Title"] = "Geçmiş Siparişlerim"; Layout = "~/Views/Shared/_UILayout.cshtml";
+}
+
+<section class="py-5" style="background-color: #f8fbf7; min-height: 60vh;">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+            <div>
+                <h2 class="fw-bold mb-1" style="color: #1b2e23;">
+                    📦 Geçmiş Siparişlerim
+                </h2>
+                <p class="text-muted small mb-0">
+                    Tamamladığınız siparişleri, uygulanan indirimleri ve satın aldığınız ürünleri buradan inceleyebilirsiniz.
+                </p>
+            </div>
+            <a asp-controller="Product" asp-action="Index" class="btn btn-outline-success rounded-pill px-4">
+                ← Ürünlere Dön
+            </a>
+        </div>
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show rounded-4 shadow-sm mb-4" role="alert">
+                @TempData["SuccessMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+            </div>
+        }
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="d-flex flex-column gap-4">
+                @foreach (var order in Model)
+                {
+                    var discountAmount = order.RawTotal - order.FinalTotal;
+
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                        <!-- Sipariş Üst Bilgi Çubuğu -->
+                        <div class="card-header bg-white border-bottom py-3 px-4">
+                            <div class="row g-3 align-items-center">
+                                <div class="col-6 col-md-2">
+                                    <small class="text-muted d-block">Sipariş No</small>
+                                    <span class="fw-bold" style="color: #1b2e23;">#@order.OrderId</span>
+                                </div>
+
+                                <div class="col-6 col-md-3">
+                                    <small class="text-muted d-block">Sipariş Tarihi</small>
+                                    <span class="fw-semibold">@order.OrderDate.ToString("dd.MM.yyyy HH:mm")</span>
+                                </div>
+
+                                <div class="col-6 col-md-2">
+                                    <small class="text-muted d-block">İndirimsiz Tutar</small>
+                                    <span>@order.RawTotal.ToString("C2")</span>
+                                </div>
+
+                                <div class="col-6 col-md-2">
+                                    <small class="text-muted d-block">İndirim Kazancı</small>
+                                    <span class="fw-semibold text-success">
+                                        @(discountAmount > 0 ? $"-{discountAmount:C2}" : "₺0,00")
+                                    </span>
+                                </div>
+
+                                <div class="col-12 col-md-3 text-md-end">
+                                    <small class="text-muted d-block">Ödenen Tutar</small>
+                                    <span class="fw-bold fs-5" style="color: #2b5e2e;">@order.FinalTotal.ToString("C2")</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sipariş Kalemleri -->
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th class="ps-4">Ürün</th>
+                                            <th>Miktar</th>
+                                            <th>Liste Birim Fiyat</th>
+                                            <th>Uygulanan Birim Fiyat</th>
+                                            <th class="text-end pe-4">Satır Toplamı</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @if (order.OrderItems != null && order.OrderItems.Any())
+                                        {
+                                            foreach (var item in order.OrderItems)
+                                            {
+                                                <tr>
+                                                    <td class="ps-4 fw-semibold" style="color: #1b2e23;">
+                                                        @item.ProductName
+                                                    </td>
+                                                    <td>
+                                                        <span class="badge rounded-pill px-3 py-2" style="background-color: #e8f5e9; color: #2b5e2e;">
+                                                            @item.Quantity @item.Unit
+                                                        </span>
+                                                    </td>
+                                                    <td>@item.UnitPrice.ToString("C2") / @item.Unit</td>
+                                                    <td>
+                                                        @if (item.DiscountedUnitPrice < item.UnitPrice)
+                                                        {
+                                                            <span class="text-muted text-decoration-line-through small me-1">
+                                                                @item.UnitPrice.ToString("C2")
+                                                            </span>
+                                                            <span class="fw-semibold text-success">
+                                                                @item.DiscountedUnitPrice.ToString("C2")
+                                                            </span>
+                                                        }
+                                                        else
+                                                        {
+                                                            <span>@item.DiscountedUnitPrice.ToString("C2")</span>
+                                                        }
+                                                    </td>
+                                                    <td class="text-end pe-4 fw-bold" style="color: #1b2e23;">
+                                                        @item.LineTotal.ToString("C2")
+                                                    </td>
+                                                </tr>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <tr>
+                                                <td colspan="5" class="text-center text-muted py-3">
+                                                    Bu siparişe ait ürün detayı bulunamadı.
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="card border-0 shadow-sm rounded-4 text-center py-5">
+                <div class="card-body">
+                    <h4 class="fw-bold text-muted mb-2">Henüz tamamlanmış bir siparişiniz yok</h4>
+                    <p class="text-muted mb-4">Sepetinize taze ürünler ekleyip siparişinizi tamamladığınızda burada listelenecektir.</p>
+                    <a asp-controller="Product" asp-action="Index" class="btn rounded-pill px-4 py-2 text-white fw-semibold"
+                       style="background-color: #7fad39;">
+                        Alışverişe Başla
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
